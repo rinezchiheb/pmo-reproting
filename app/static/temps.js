@@ -17,7 +17,7 @@
     const opt = (id, vals, want, all) => {
       const list = [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
       if (want && !list.includes(want)) list.unshift(want);
-      $(id).innerHTML = `<option value="">${all}</option>` + list.map((v) => `<option ${v === want ? "selected" : ""}>${esc(v)}</option>`).join("");
+      $(id).innerHTML = `<option value="">${all}</option>` + list.map((v) => `<option value="${esc(v)}" ${v === want ? "selected" : ""}>${esc(v)}</option>`).join("");
       $(id).classList.toggle("set", !!want);
     };
     opt("f-ch", team.flatMap((p) => Object.keys(p.affectation || {})), state.f.ch, "Tous");
@@ -64,7 +64,7 @@
       kpi(`<span class="sw cat-autres"></span>Autres sujets`, `${hj(tot.autres)}<small>JH</small>`, `${num(pct(tot.autres, worked), 0)} % du temps travaillé`);
 
     // Scrum par rôle : mesuré vs paramétré
-    $("roleTable").innerHTML = `<thead><tr><th>Rôle</th><th class="num">Personnes</th><th class="num">Temps travaillé</th><th class="num">Scrum events</th><th class="num">Part mesurée</th><th class="num">Paramètre capacité</th><th class="num">Écart</th><th>État</th></tr></thead><tbody>` +
+    $("roleTable").innerHTML = `<thead><tr><th>Rôle</th><th class="num">Personnes</th><th class="num">Temps travaillé</th><th class="num">Scrum events</th><th class="num">Part mesurée</th><th class="num">Paramètre capacité</th><th class="num">vs paramètre</th><th>État</th></tr></thead><tbody>` +
       ["lead", "team"].map((g) => {
         const ps = team.filter((p) => p.group === g);
         const w = ps.reduce((a, p) => a + p.time.sprint + p.time.scrum + p.time.autres, 0), sc = ps.reduce((a, p) => a + p.time.scrum, 0);
