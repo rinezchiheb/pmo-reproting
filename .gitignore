@@ -7,6 +7,8 @@ history/
 # Non versionnés (choix utilisateur 2026-10-13)
 captures/
 data/
-.claude/
+.claude/*
+# l'agent delivery manager est partagé
+!.claude/agents/
 .impeccable/
 TASKS-audit-ux.md
