@@ -183,6 +183,15 @@ docker compose up -d --build
 
 Pour la mise en production, placer un reverse proxy **Nginx** en HTTPS devant l'application, avec un nom interne comme `pmo-reporting.be-ys.local`. Les paramètres sont dans MongoDB : les dates du sprint se changent dans la page Paramètres, sans redémarrer. Autoriser l'adresse IP de sortie de la VM dans Atlas (Network Access).
 
+## Agent delivery manager (Claude Code)
+
+`.claude/agents/delivery-manager.md` définit un agent qui pilote le sprint avec l'outil : point du jour, arbitrages, rapports, mise à jour des affectations, congés, présences et jalons. Il passe par `outils/dm.py`, un client de l'API sans dépendance (Python 3.10+), avec le compte de connexion de l'équipe. Il lui faut la version de l'outil avec connexion (`/login`) et Livraisons.
+
+1. Une fois, dans un terminal : `python outils/dm.py configurer`. Le mot de passe et le code administrateur (facultatif) sont gardés en clair dans `~/.pmo-agent/config.json`, hors du dépôt.
+2. Ensuite, depuis la racine du projet et avec le VPN : `claude --agent delivery-manager`.
+
+Toute écriture se fait en deux temps : la commande montre l'avant / après et un code ; rien n'est enregistré sans ce code, refusé si l'outil a changé entre-temps. Les modifications sont tracées au nom de « Agent delivery manager ». Jira et Tempo ne sont que lus. Tests : `python -m pytest tests/test_dm.py`.
+
 ## Architecture
 
 ```
